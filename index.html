@@ -81,6 +81,13 @@ a.button:hover{
 .website{
     background:#222;
 }
+
+.note{
+    font-size:12px;
+    color:#999;
+    margin-top:15px;
+    margin-bottom:0;
+}
 </style>
 </head>
 
@@ -111,38 +118,54 @@ a.button:hover{
 ▶ YouTube
 </a>
 
-<a class="button save" href="#" onclick="downloadVCF()">
+<a class="button save" href="#" onclick="downloadVCF(); return false;">
 💾 Save Contact
 </a>
+
+<p class="note" id="iosNote" style="display:none;">
+If nothing happens, tap the ⋯ or Share icon above and choose "Open in Safari"
+</p>
 
 </div>
 
 <script>
 
+function isIOS(){
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+}
+
 function downloadVCF(){
 
-const vcf=`BEGIN:VCARD
-VERSION:3.0
-FN:Faizan
-TEL;TYPE=CELL:+919672932853
-URL:https://instagram.com/sayyed_faizaan
-URL:https://youtube.com/
-END:VCARD`;
+    const vcf = "BEGIN:VCARD\r\n" +
+                "VERSION:3.0\r\n" +
+                "FN:Faizan\r\n" +
+                "TEL;TYPE=CELL:+919672932853\r\n" +
+                "URL:https://instagram.com/sayyed_faizaan\r\n" +
+                "URL:https://youtube.com/\r\n" +
+                "END:VCARD\r\n";
 
-const blob=new Blob([vcf],{type:'text/vcard'});
+    if (isIOS()) {
+        // iOS Safari: data URI opens the native "Add Contact" sheet directly.
+        // Blob + createObjectURL downloads are unreliable on iOS Safari.
+        const encoded = encodeURIComponent(vcf);
+        window.location.href = "data:text/vcard;charset=utf-8," + encoded;
+    } else {
+        // Android / desktop: normal blob download works fine
+        const blob = new Blob([vcf], {type:'text/vcard'});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Faizan.vcf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
+}
 
-const link=document.createElement("a");
-
-link.href=URL.createObjectURL(blob);
-
-link.download="Faizan.vcf";
-
-document.body.appendChild(link);
-
-link.click();
-
-document.body.removeChild(link);
-
+// Show helper note only for iOS users (in case they're inside an in-app browser
+// like Instagram/WhatsApp where data URIs can get blocked)
+if (isIOS()) {
+    document.getElementById('iosNote').style.display = 'block';
 }
 
 </script>
