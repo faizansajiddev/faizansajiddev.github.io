@@ -10,83 +10,207 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
+    font-family:'Segoe UI', Arial, Helvetica, sans-serif;
 }
 
 body{
-    background:#f4f4f4;
+    background:#e9e9ef;
     display:flex;
     justify-content:center;
     align-items:center;
     min-height:100vh;
+    padding:20px;
 }
 
 .card{
-    width:350px;
-    background:#fff;
-    border-radius:18px;
-    padding:30px;
-    text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    width:360px;
+    max-width:100%;
+    background:#0a0e14;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    position:relative;
 }
 
-.profile{
-    width:110px;
-    height:110px;
+/* ---- Photo header ---- */
+.photo-wrap{
+    position:relative;
+    width:100%;
+    height:430px;
+    overflow:hidden;
+    background:#111;
+}
+
+.photo-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.photo-wrap::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:60%;
+    background:linear-gradient(to top, rgba(10,14,20,1) 10%, rgba(10,14,20,0.75) 45%, rgba(10,14,20,0) 100%);
+}
+
+.name-overlay{
+    position:absolute;
+    left:24px;
+    bottom:24px;
+    right:24px;
+    z-index:2;
+    color:#fff;
+}
+
+.name-overlay h1{
+    font-size:34px;
+    line-height:1.05;
+    font-weight:800;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+}
+
+.name-overlay .role{
+    margin-top:6px;
+    font-size:15px;
+    font-weight:500;
+    color:#dfe6f0;
+}
+
+.badge{
+    margin-top:12px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,.08);
+    padding:6px 12px 6px 6px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+    color:#fff;
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.badge .dot{
+    width:22px;
+    height:22px;
     border-radius:50%;
-    background:#ddd;
-    margin:auto;
+    background:#2563eb;
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:45px;
+    font-size:12px;
+    font-weight:800;
 }
 
-h2{
-    margin-top:15px;
+/* ---- Icon row ---- */
+.icon-row{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-top:-28px;
+    position:relative;
+    z-index:3;
+    padding:0 20px;
 }
 
-p{
-    color:#666;
-    margin-bottom:20px;
-}
-
-a.button{
-    display:block;
+.icon-btn{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
     text-decoration:none;
+    color:#1a1a2e;
+    box-shadow:0 8px 18px rgba(0,0,0,.25);
+    border:none;
+}
+
+/* ---- About section ---- */
+.about{
+    background:#0a0e14;
+    padding:26px 24px 10px;
     color:#fff;
-    background:#0d6efd;
-    margin:10px 0;
+}
+
+.about h3{
+    font-size:19px;
+    font-weight:800;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.about p{
+    font-size:14px;
+    line-height:1.6;
+    color:#b9c1cf;
+    text-align:center;
+}
+
+/* ---- Bottom bar ---- */
+.bottom-bar{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:20px 24px 26px;
+    background:#0a0e14;
+}
+
+.icon-square{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    background:#1c2230;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    color:#fff;
+    flex-shrink:0;
+    border:none;
+    text-decoration:none;
+}
+
+.add-contact{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:#2563eb;
+    color:#fff;
+    font-weight:700;
+    font-size:15px;
     padding:14px;
-    border-radius:10px;
-    font-weight:bold;
+    border-radius:16px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
 }
 
-a.button:hover{
-    opacity:.9;
-}
-
-.save{
-    background:#198754;
-}
-
-.insta{
-    background:#E1306C;
-}
-
-.youtube{
-    background:#FF0000;
-}
-
-.website{
-    background:#222;
+.add-contact .plus{
+    width:26px;
+    height:26px;
+    background:rgba(255,255,255,.25);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
 }
 
 .note{
-    font-size:12px;
-    color:#999;
-    margin-top:15px;
-    margin-bottom:0;
+    font-size:11px;
+    color:#6b7280;
+    text-align:center;
+    padding:0 24px 18px;
+    background:#0a0e14;
 }
 </style>
 </head>
@@ -95,36 +219,42 @@ a.button:hover{
 
 <div class="card">
 
-<div class="profile">
-👤
-</div>
+    <div class="photo-wrap">
+        <img src="https://avatars.githubusercontent.com/u/121829102?v=4" alt="Faizan">
+        <div class="name-overlay">
+            <h1>Faizan</h1>
+            <div class="role">Frontend Developer</div>
+            <div class="badge">
+                <span class="dot">F</span>
+                Kota Devs
+            </div>
+        </div>
+    </div>
 
-<h2>Faizan</h2>
-<p>Digital Business Card</p>
+    <div class="icon-row">
+        <a class="icon-btn" href="tel:9672932853" title="Call">📞</a>
+        <a class="icon-btn" href="mailto:" title="Email">✉️</a>
+        <a class="icon-btn" href="https://wa.me/919672932853" target="_blank" title="WhatsApp">💬</a>
+        <a class="icon-btn" href="https://instagram.com/sayyed_faizaan" target="_blank" title="Instagram">📷</a>
+    </div>
 
-<a class="button" href="tel:9672932853">
-📞 Call
-</a>
+    <div class="about">
+        <h3>About Me</h3>
+        <p>Hey, here is your best developer of Kota who built great UI for you 🚀</p>
+    </div>
 
-<a class="button" href="https://wa.me/919672932853">
-💬 WhatsApp
-</a>
+    <div class="bottom-bar">
+        <button class="icon-square" title="QR Code">▦</button>
+        <button class="icon-square" title="Share" onclick="shareCard()">↗</button>
+        <a class="add-contact" href="#" onclick="downloadVCF(); return false;">
+            Add to Contact
+            <span class="plus">+</span>
+        </a>
+    </div>
 
-<a class="button insta" href="https://instagram.com/sayyed_faizaan" target="_blank">
-📷 Instagram
-</a>
-
-<a class="button youtube" href="https://youtube.com/" target="_blank">
-▶ YouTube
-</a>
-
-<a class="button save" href="#" onclick="downloadVCF(); return false;">
-💾 Save Contact
-</a>
-
-<p class="note" id="iosNote" style="display:none;">
-If nothing happens, tap the ⋯ or Share icon above and choose "Open in Safari"
-</p>
+    <p class="note" id="iosNote" style="display:none;">
+    If nothing happens, tap ⋯ or Share and choose "Open in Safari"
+    </p>
 
 </div>
 
@@ -139,18 +269,16 @@ function downloadVCF(){
     const vcf = "BEGIN:VCARD\r\n" +
                 "VERSION:3.0\r\n" +
                 "FN:Faizan\r\n" +
+                "TITLE:Frontend Developer\r\n" +
                 "TEL;TYPE=CELL:+919672932853\r\n" +
                 "URL:https://instagram.com/sayyed_faizaan\r\n" +
-                "URL:https://youtube.com/\r\n" +
+                "PHOTO;VALUE=URI:https://avatars.githubusercontent.com/u/121829102?v=4\r\n" +
                 "END:VCARD\r\n";
 
     if (isIOS()) {
-        // iOS Safari: data URI opens the native "Add Contact" sheet directly.
-        // Blob + createObjectURL downloads are unreliable on iOS Safari.
         const encoded = encodeURIComponent(vcf);
         window.location.href = "data:text/vcard;charset=utf-8," + encoded;
     } else {
-        // Android / desktop: normal blob download works fine
         const blob = new Blob([vcf], {type:'text/vcard'});
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
@@ -162,8 +290,19 @@ function downloadVCF(){
     }
 }
 
-// Show helper note only for iOS users (in case they're inside an in-app browser
-// like Instagram/WhatsApp where data URIs can get blocked)
+function shareCard(){
+    if (navigator.share) {
+        navigator.share({
+            title: 'Faizan - Frontend Developer',
+            text: 'Check out my digital business card',
+            url: window.location.href
+        });
+    } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert('Link copied to clipboard!');
+    }
+}
+
 if (isIOS()) {
     document.getElementById('iosNote').style.display = 'block';
 }
@@ -172,3 +311,5 @@ if (isIOS()) {
 
 </body>
 </html>
+
+
