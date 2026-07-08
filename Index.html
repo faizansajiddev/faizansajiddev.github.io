@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faizan | Digital Card</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    width:350px;
+    background:#fff;
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.profile{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:#ddd;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+}
+
+h2{
+    margin-top:15px;
+}
+
+p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+a.button{
+    display:block;
+    text-decoration:none;
+    color:#fff;
+    background:#0d6efd;
+    margin:10px 0;
+    padding:14px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+a.button:hover{
+    opacity:.9;
+}
+
+.save{
+    background:#198754;
+}
+
+.insta{
+    background:#E1306C;
+}
+
+.youtube{
+    background:#FF0000;
+}
+
+.website{
+    background:#222;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="profile">
+👤
+</div>
+
+<h2>Faizan</h2>
+<p>Digital Business Card</p>
+
+<a class="button" href="tel:9672932853">
+📞 Call
+</a>
+
+<a class="button" href="https://wa.me/919672932853">
+💬 WhatsApp
+</a>
+
+<a class="button insta" href="https://instagram.com/sayyed_faizaan" target="_blank">
+📷 Instagram
+</a>
+
+<a class="button youtube" href="https://youtube.com/" target="_blank">
+▶ YouTube
+</a>
+
+<a class="button save" href="#" onclick="downloadVCF()">
+💾 Save Contact
+</a>
+
+</div>
+
+<script>
+
+function downloadVCF(){
+
+const vcf=`BEGIN:VCARD
+VERSION:3.0
+FN:Faizan
+TEL;TYPE=CELL:+919672932853
+URL:https://instagram.com/sayyed_faizaan
+URL:https://youtube.com/
+END:VCARD`;
+
+const blob=new Blob([vcf],{type:'text/vcard'});
+
+const link=document.createElement("a");
+
+link.href=URL.createObjectURL(blob);
+
+link.download="Faizan.vcf";
+
+document.body.appendChild(link);
+
+link.click();
+
+document.body.removeChild(link);
+
+}
+
+</script>
+
+</body>
+</html>
